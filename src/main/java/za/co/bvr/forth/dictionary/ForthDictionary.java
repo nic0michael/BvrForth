@@ -283,6 +283,7 @@ public class ForthDictionary {
         addSystemVerb("2*","Multiply stack top by 2");
         addSystemVerb("2/","Divide stack top by 2 SHIFT RIGHT");//SHIFT RIGHT
         addSystemVerb("2-","Decrease stack top by 1");
+
         addSystemVerb(">>","ADVANCED FEATURE :  BORROWED FROM JAVA BIT SHIFT");
         addSystemVerb(">>>","ADVANCED FEATURE :  BORROWED FROM JAVA BIT SHIFT");
         addSystemVerb("<<","ADVANCED FEATURE :  BORROWED FROM JAVA BIT SHIFT");

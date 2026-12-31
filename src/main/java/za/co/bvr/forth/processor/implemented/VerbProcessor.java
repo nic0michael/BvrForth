@@ -43,14 +43,19 @@ public class VerbProcessor extends AbstractProcessor {
 
                     case "1+": stackMicroinstructions.push(stackMicroinstructions.onePlus());
                         break;
+
                     case"1-":  stackMicroinstructions.push(stackMicroinstructions.oneMinis());
                         break;
+
                     case "2+":  stackMicroinstructions.push(stackMicroinstructions.twoPlus());
                         break;
+
                     case "2-":  stackMicroinstructions.push(stackMicroinstructions.twoMinus());
                         break;
+
                     case "2/":  stackMicroinstructions.push(stackMicroinstructions.twoDivide());
                         break;
+
                     case "2*":  stackMicroinstructions.push(stackMicroinstructions.twoTimes());
                         break;
 
