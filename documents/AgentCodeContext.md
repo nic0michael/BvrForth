@@ -19,6 +19,7 @@
 | **Token** | — | `LineProcessor` | A single whitespace-delimited word on an input line, e.g. `DUP`, `42`, `MYVERB`. |
 | **Definition** | `: name body ;` | `DefineVerbProcessor` | Human-readable source form of a verb body, e.g. `DUP *`. |
 | **Compiled Definition** | — | `ForthCompiler` | Resolved form of a body where each token is replaced by its own compiled definition. Used at execution time. |
+| **Loop state** | `DO ... LOOP` | `Loop` | Intended data for one loop, including its body, pointer, count, limit, and type. |
 | **System Verb** | — | `ForthDictionary.loadDictionary()` | Built-in verb registered at startup. Cannot be redefined. |
 | **Variable** | `VARIABLE name` | `VariablesStore` | Named numeric slot. Fetched with `@`, stored with `!`. |
 | **Constant** | `CONSTANT name` | `VariablesStore` | Named read-only numeric value. |
@@ -52,7 +53,7 @@ Agents reading or writing code in this project must know:
 | **Execution Pipeline** | `LineProcessor`, `VerbPreProcessor`, `VerbProcessor` |
 | **Construct Processors** | `DefineVerbProcessor`, `VariableAndConstantProcessor`, `IfStatementProcessor`, `DoLoopProcessor` |
 | **Compiler** | `ForthCompiler` |
-| **Storage** | `ForthDictionary`, `Verb`, `ForthStack`, `VariablesStore` |
+| **Storage** | `ForthDictionary`, `Verb`, `ForthStack`, `VariablesStore`, `Loop`, `LoopStack` |
 | **DTOs & Enums** | `ExecutionPojo`, `ExecutionType`, `Dto`, `MapDto`, `StringListDto` |
 | **Utilities** | `Utilities`, `DateUtilities`, `StringUtils`, `FileUtils`, `JsonUtilities` |
 | **Exceptions** | `LineIsEmptyException`, `StackIsEmptyException`, `UnknownProcessorType`, `UnknownVerb`, `VerbNotInDictionaryException` |
@@ -167,6 +168,10 @@ Key method: `storingString(String)` — extracts text between `"` quotes, pushes
 - `setCurrentvariableName(String)` / `getCurrentvariableValue()` — cursor used by `@` and `!` verbs.
 - `showVariables() : String` — lists all variables and values.
 
+**`za.co.bvr.forth.loopstack.Loop`** — Data holder that appears intended to represent one loop's runtime state. Its public fields are `loopData` (body), `loopPointer` (position in the body), `loopCount` (current count), `loopCountLimit` (limit), and `loopType` (kind of loop).
+
+**`za.co.bvr.forth.loopstack.LoopStack`** — Stack of `Loop` objects. Extends `java.util.Stack<Loop>` and adds `pushLoop(Loop)` / `popLoop()` wrappers around the inherited operations.
+
 ---
 
 ### DTOs & Enums
@@ -263,6 +268,9 @@ DoLoopProcessor --> ForthStack : pops iteration count
 DoLoopProcessor --> LineProcessor : creates, runs loop body each iteration
 DoLoopProcessor --|> AbstractLoopProcessor : extends
 AbstractLoopProcessor --|> AbstractProcessor : extends
+
+LoopStack --|> Stack<Loop> : specializes the Java stack for Loop values
+LoopStack --> Loop : stores loop state objects
 
 VariableAndConstantProcessor --> VariablesStore : creates variables/constants
 VariableAndConstantProcessor --> ForthStack : pushes fetched values, pops stored values
