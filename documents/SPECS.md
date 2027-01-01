@@ -5,9 +5,8 @@
 
 The approved technology stack is:
 
-- **Frontend:** Angular with TypeScript.
 - **Backend:** Java.
-- **Database:** PostgreSQL.
+- **Database:** PostgreSQL. if used
 - **Build tool:** Gradle with Kotlin DSL.
 
 ## Class desctiption
@@ -57,4 +56,76 @@ The approved technology stack is:
 | VerbPreProcessor | Processes tokens by pushing numbers, selecting variables, and sending verb tokens to VerbProcessor for execution. |
 | VerbProcessor | Executes Forth verbs by matching each verb name to its corresponding operation. |
 | ForthTest | Checks that Forth.processInput evaluates a basic arithmetic expression and returns the expected result. |
+
+### Singleton Instances
+
+All core runtime state is held in singletons. Each is accessed via a public static `INSTANCE` field on its class. Constructors are private.
+
+| Singleton | Access | What it holds |
+|---|---|---|
+| `ForthStack` | `ForthStack.INSTANCE` | The global data stack — all values in flight |
+| `ForthDictionary` | `ForthDictionary.INSTANCE` | All verb definitions (system + user) |
+| `VariablesStore` | `VariablesStore.INSTANCE` | All variables and constants |
+| `VerbProcessor` | `VerbProcessor.INSTANCE` | The verb execution engine |
+
+### Adding a new variable/constant type
+
+1. **[VariablesStore.java](../src/main/java/za/co/bvr/forth/variables/VariablesStore.java)**
+   Add a new `Map<String,String>` for the type. Add `addXxx()`, `updateXxx()`, and extend `isVariable()` to check the new map.
+
+2. **[VariableAndConstantProcessor.java](../src/main/java/za/co/bvr/forth/processor/implemented/VariableAndConstantProcessor.java)**
+   Add recognition of the new keyword (e.g. `MYVARIABLE`) in `process()` and handle `!`/`@` accordingly.
+
+3. **[Inputprocessor.java](../src/main/java/za/co/bvr/forth/processor/implemented/Inputprocessor.java)**
+   Add detection logic so the new keyword routes to `VariableAndConstantProcessor`.
+
+4. **[ForthDictionary.java](../src/main/java/za/co/bvr/forth/dictionary/ForthDictionary.java)**
+   Register the new keyword as a system verb in `loadDictionary()`.
+
+### Adding a new built-in verb (e.g. `DOUBLE`)
+
+1. **[ForthDictionary.java](../src/main/java/za/co/bvr/forth/dictionary/ForthDictionary.java)**
+   Add in `loadDictionary()`:
+   ```java
+   addSystemVerb("DOUBLE", "Multiply TOS by 2");
+   ```
+
+2. **[ForthStack.java](../src/main/java/za/co/bvr/forth/stack/ForthStack.java)** _(if the verb needs a new stack operation)_
+   Add the implementation method, e.g.:
+   ```java
+   public void doubleTop() throws StackIsEmptyException {
+       int val = popInt();
+       push(val * 2);
+   }
+   ```
+
+3. **[VerbProcessor.java](../src/main/java/za/co/bvr/forth/processor/implemented/VerbProcessor.java)**
+   Add a `case` in `executeVerb()`:
+   ```java
+   case "DOUBLE":
+       stack.doubleTop();
+       break;
+   ```
+   
+   ---
+
+## Forth Language Concepts Glossary
+
+### Forth Language Terms
+
+| Term | Syntax | Class | Meaning |
+|---|---|---|---|
+| **Verb** | any word | `ForthDictionary`, `VerbProcessor` | A named procedure. Every Forth command is a verb. |
+| **Dictionary** | — | `ForthDictionary` | Registry of all verbs. Two tiers: system (built-in, immutable) and user-defined. |
+| **Stack** | — | `ForthStack` | Global LIFO structure. The only way to pass values between verbs. All operations read/write here. |
+| **TOS** | — | `ForthStack` | Top Of Stack — the most recently pushed value. |
+| **Token** | — | `LineProcessor` | A single whitespace-delimited word on an input line, e.g. `DUP`, `42`, `MYVERB`. |
+| **Definition** | `: name body ;` | `DefineVerbProcessor` | Human-readable source form of a verb body, e.g. `DUP *`. |
+| **Compiled Definition** | — | `ForthCompiler` | Resolved form of a body where each token is replaced by its own compiled definition. Used at execution time. |
+| **Loop state** | `DO ... LOOP` | `Loop` | Intended data for one loop, including its body, pointer, count, limit, and type. |
+| **System Verb** | — | `ForthDictionary.loadDictionary()` | Built-in verb registered at startup. Cannot be redefined. |
+| **Variable** | `VARIABLE name` | `VariablesStore` | Named numeric slot. Fetched with `@`, stored with `!`. |
+| **Constant** | `CONSTANT name` | `VariablesStore` | Named read-only numeric value. |
+| **String Variable** | `$VARIABLE name` | `VariablesStore` | Named string slot. Fetched with `$@`, stored with `$!`. |
+| **Word execution** | — | `VerbProcessor.executeVerb()` | Dispatching a verb token to its implementation via a `switch` statement. |
 
