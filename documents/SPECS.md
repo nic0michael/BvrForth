@@ -129,3 +129,4 @@ All core runtime state is held in singletons. Each is accessed via a public stat
 | **String Variable** | `$VARIABLE name` | `VariablesStore` | Named string slot. Fetched with `$@`, stored with `$!`. |
 | **Word execution** | — | `VerbProcessor.executeVerb()` | Dispatching a verb token to its implementation via a `switch` statement. |
 
+
