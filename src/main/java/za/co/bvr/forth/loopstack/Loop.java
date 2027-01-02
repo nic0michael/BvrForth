@@ -1,5 +1,8 @@
 package za.co.bvr.forth.loopstack;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -12,6 +15,7 @@ public class Loop {
     public int loopCountLimit;
     public String loopType;
     private String loopId;
+    private final List<Loop> childLoops = new ArrayList<>();
 
     /**
      * Creates a loop with a generated identifier.
@@ -97,6 +101,24 @@ public class Loop {
      */
     public void setLoopType(String loopType) {
         this.loopType = loopType;
+    }
+
+    /**
+     * Adds a child loop to this loop.
+     *
+     * @param childLoop child loop to add
+     */
+    public void addChildLoop(Loop childLoop) {
+        childLoops.add(childLoop);
+    }
+
+    /**
+     * Returns this loop's child loops.
+     *
+     * @return an unmodifiable list of child loops
+     */
+    public List<Loop> getChildLoops() {
+        return Collections.unmodifiableList(childLoops);
     }
 
     /**

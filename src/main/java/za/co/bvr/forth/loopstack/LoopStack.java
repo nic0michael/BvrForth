@@ -26,6 +26,9 @@ public class LoopStack extends Stack<Loop> {
      * @return the loop that was created and added
      */
     public Loop addLoop(String line, int loopCountLimit, String loopType) {
+        if (loopCountLimit < 1) {
+            loopCountLimit = 5;
+        }
         Loop loop = new Loop(line, 0, loopCountLimit, loopType);
         super.push(loop);
         return loop;

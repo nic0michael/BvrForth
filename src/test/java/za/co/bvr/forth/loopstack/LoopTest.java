@@ -5,12 +5,25 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class LoopTest {
+
+    @Test
+    void should_keep_child_loop_when_added_to_parent() {
+        Loop parent = new Loop();
+        Loop child = new Loop();
+
+        parent.addChildLoop(child);
+
+        assertEquals(List.of(child), parent.getChildLoops());
+        assertSame(child, parent.getChildLoops().get(0));
+    }
 
     @Test
     void should_set_default_loop_count_limit_when_created() {
