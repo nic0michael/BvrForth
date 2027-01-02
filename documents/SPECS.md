@@ -171,11 +171,17 @@ All core runtime state is held in singletons. Each is accessed via a public stat
         return loop;
     }
     ```
-    Use this overload when creating loops. Removing a loop removes its full descendant tree. `listLoopTree` returns the selected loop and descendants in depth-first order, or an empty list if the ID is not found.
-    **Status:** INPROGRESS
+     **Status:** COMPLETED
 
   - **2.2 Description:** Execute created loops and return the execution result.
-    **DetailedDescription:** Implement `String runLoops()` to execute the loops created by `createLoops(String line)` and return their output.
+    **DetailedDescription:** Implement `String runLoop(String loopId)` 
+    to execute the loops created by `addLoop(String line, int loopCountLimit, String loopType)` 
+    and return their output. for now return line for now return line
+    **Status:** COMPLETED
+
+
+  - **2.3 Description:** Add `processLine` to create and run a loop.
+    **DetailedDescription:** Implement `public String processLine(String line, int loopCountLimit, String loopType)` in `LoopStack`. Call `addLoop(String line, int loopCountLimit, String loopType)`, get the `loopId` from the returned `Loop`, call `runLoop(String loopId)`, and return the `String` returned by `runLoop`.
     **Status:** PENDING
 
 ### 3.0 Extend Loop line and iteration-limit state
