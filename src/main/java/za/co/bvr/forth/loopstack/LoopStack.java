@@ -26,4 +26,19 @@ public class LoopStack extends Stack<Loop> {
     public Loop popLoop() {
         return super.pop();
     }
+
+    /**
+     * Finds a loop by its identifier without changing the stack.
+     *
+     * @param id identifier of the loop to find
+     * @return the matching loop, or {@code null} if no loop has that identifier
+     */
+    public Loop searchBySubtaskId(String id) {
+        for (Loop loop : this) {
+            if (loop.getLoopId().equals(id)) {
+                return loop;
+            }
+        }
+        return null;
+    }
 }
