@@ -133,10 +133,15 @@ All core runtime state is held in singletons. Each is accessed via a public stat
 
 ### 1.0 Add GUID-based Loop IDs and LoopStack lookup
 - **Description:** Give each `Loop` a string `loopId` generated as a GUID by its setter, and allow `LoopStack` to find a loop by its ID.
+- **DetailedDescription:** 
 - **Status:** PENDING
+
 - **Subtasks:**
   - **1.1 Description:** Add `loopId` storage and GUID-generating setter to `Loop`, ensuring new loops receive an ID.
+    **DetailedDescription:**
     **Status:** PENDING
+
   - **1.2 Description:** Add a `LoopStack` lookup method that finds a loop by `loopId`; define the no-match result during implementation.
+    **DetailedDescription:** To search existing stack entries without changing stack contents or pop order.
     **Status:** PENDING
 

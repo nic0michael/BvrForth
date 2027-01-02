@@ -127,11 +127,13 @@ If a task cannot be completed safely or correctly because of missing requirement
 - The TODO Tasks and their subtasks will be written in file SPECS.md at the bottom of the chapter: ## Tasks TODO
 - Number TODO tasks incrementally starting at 1.0 (for example, 1.0, 2.0, 3.0). Number each task's subtasks incrementally under that task (for example, 1.1, 1.2).
 - each TODO Task will have a description
+- each TODO Task may have an optional DetailedDescription field
 - each TODO Task will have subtasks
 - each TODO Task will have a Status
 - after an agreed and completed TODO Task Brainstorm create the TODO TASK and its Subtasks
 ### TODO Sub Tasks
 - each TODO sub Task will have a description
+- each TODO sub Task may have an optional DetailedDescription field
 - each TODO sub Task will have a Status
 ### TODO Task and Sub Tasks Status
 - PENDING for a new Subtask
@@ -140,3 +142,9 @@ If a task cannot be completed safely or correctly because of missing requirement
 ### TODO Task and Subtask munbers
 - Task numbers should start from 1.0 and be incremented like:2.0, 3.0
 - Subtasks should be numbered like 1.1, 1.2, 2.1, 3.1
+### TODO Task and Subtask DetailedDescription
+- this field is provided so we can add additional details
+- If empty only write **DetailedDescription: **
+### Make TODO Human Friendly
+- add a new line after the Tasks
+- add a new Line after the Subtasks
