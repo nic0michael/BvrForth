@@ -99,7 +99,8 @@ Additional rules:
 ## 5. Repository and Completion Rules
 
 - Work on the existing feature branch. Do not create sub-branches.
-- Do not run Git commands or commit changes. A human reviewer commits after review.
+- Do not run Git commands or commit changes. 
+- Only a human reviewer commits after doing a code review.
 - Do not claim a test, build, coverage report, or scan passed unless it was run and the result was observed.
 - Do not report unexecuted tests as passed or imply that coverage targets were met without evidence.
 
