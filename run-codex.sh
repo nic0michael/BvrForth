@@ -1,2 +1,3 @@
 #!/bin/bash
-codex
+echo "Run this command:"
+echo "codex"
