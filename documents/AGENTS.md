@@ -20,7 +20,7 @@ Write readable, maintainable, reliable code. Prefer the simplest solution that m
 - Do not introduce new frameworks, libraries, services or infrastructure without approval.
 
 ### Brainstorming Rules
-- TODO rules apply here
+- TODO rules apply here read these rules now
 - Before we write code we will brainstorm the requirements
 - after an agreed and completed code Brainstorm session create a TODO TASK and its Subtasks
 
@@ -50,7 +50,8 @@ Rules:
 
 ## 2. Java Development and Testing
 - Brainstorming rules apply here
-- 
+- read these rules
+
 ### Java Coding Standard
 - Use meaningful names: classes `PascalCase`, methods and variables `camelCase`, constants `UPPER_SNAKE_CASE`, packages lowercase.
 - Use generics, try-with-resources, enhanced `for` loops, and `StringBuilder` where appropriate.
