@@ -145,3 +145,50 @@ All core runtime state is held in singletons. Each is accessed via a public stat
     **DetailedDescription:** Implement `searchBySubtaskId(String id)` in `LoopStack`. Iterate through the stack without removing entries, compare each `Loop`'s `loopId` with `id`, and return the matching `Loop` without changing stack contents or pop order.
     **Status:** COMPLETED
 
+### 2.0 Add LoopStackProcessor for nested loop creation and execution
+- **Description:** Add a `LoopStackProcessor` that creates and manages nested loops and executes them.
+- **DetailedDescription:** The processor exposes `void createLoops(String line)`, `runLoops()` returning `String`, `removeLoop(String loopId)` to remove a loop and its descendants, and `listLoopTree(String loopId)` returning `List<Loop>` for the selected loop and its inner loops in depth-first order; return an empty list when the ID is not found. Rename `LoopStack.pushLoop(Loop loop)` to `addLoop(Loop loop)`; it pushes and returns the supplied loop without popping. Add the `LoopStack.addLoop(String line, int loopCountLimit, String loopType)` overload; if the limit is below `1`, it uses `5`, then creates `new Loop(line, 0, loopCountLimit, loopType)`, pushes it, and returns it. Preserve the existing count-based behavior: each `DO` gets one iteration count from the Forth stack.
+- **Status:** INPROGRESS
+
+- **Subtasks:**
+  - **2.1 Description:** Create and manage nested loop state in `LoopStackProcessor`.
+    **DetailedDescription:** Implement `void createLoops(String line)`, `removeLoop(String loopId)`, and `listLoopTree(String loopId)`. Preserve count-based behavior by taking one iteration count from the Forth stack for each `DO`. Add child-loop references to the loop structure. Implement `LoopStack.addLoop(String line, int loopCountLimit, String loopType)` as follows:
+    ```java
+    /**
+     * Creates a loop from its state and adds it to the top of the stack.
+     *
+     * @param line loop body line
+     * @param loopCountLimit maximum loop count
+     * @param loopType loop type
+     * @return the loop that was created and added
+     */
+    public Loop addLoop(String line, int loopCountLimit, String loopType) {
+        if (loopCountLimit < 1) {
+            loopCountLimit = 5;
+        }
+        Loop loop = new Loop(line, 0, loopCountLimit, loopType);
+        super.push(loop);
+        return loop;
+    }
+    ```
+    Use this overload when creating loops. Removing a loop removes its full descendant tree. `listLoopTree` returns the selected loop and descendants in depth-first order, or an empty list if the ID is not found.
+    **Status:** INPROGRESS
+
+  - **2.2 Description:** Execute created loops and return the execution result.
+    **DetailedDescription:** Implement `String runLoops()` to execute the loops created by `createLoops(String line)` and return their output.
+    **Status:** PENDING
+
+### 3.0 Extend Loop line and iteration-limit state
+- **Description:** Update `Loop` to store its body in `line` and provide methods for managing loop count, limit, and type.
+- **DetailedDescription:** Keep `line` public and add public `getLine()`. Provide public setters for `line`, `loopPointer`, `loopCount`, `loopCountLimit`, and `loopType`. Keep a default constructor that calls `setLoopId()` and sets the default `loopCountLimit` to `5` via its setter. Add `incrementLoopCount()` and `loopsExceededLoopCountLimit()` returning `loopCount >= loopCountLimit`.
+- **Status:** COMPLETED
+
+- **Subtasks:**
+  - **3.1 Description:** Implement the agreed `Loop` field, constructor, setter, counter, and limit-check changes.
+    **DetailedDescription:** Rename the `loopData` field to `line`. Ensure the constructor generates the loop ID and initializes the limit to `5`. The limit-check method returns `true` when `loopCount` is equal to or greater than `loopCountLimit`.
+    **Status:** COMPLETED
+
+
+  - **3.2 Description:** Add a `Loop` constructor that accepts `line`, `loopPointer`, `loopCountLimit`, and `loopType`.
+    **DetailedDescription:** Add `Loop(String line, int loopPointer, int loopCountLimit, String loopType)`. Assign each parameter to its corresponding field, call `setLoopCount(0)` and `setLoopId()`. Keep the no-argument constructor and its default limit of `5`.
+    **Status:** COMPLETED

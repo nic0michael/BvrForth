@@ -13,8 +13,22 @@ public class LoopStack extends Stack<Loop> {
      * @param loop loop state to store
      * @return the loop that was added
      */
-    public Loop pushLoop(Loop loop) {
+    public Loop addLoop(Loop loop) {
         return super.push(loop);
+    }
+
+    /**
+     * Creates a loop from its state and adds it to the top of the stack.
+     *
+     * @param line loop body line
+     * @param loopCountLimit maximum loop count
+     * @param loopType loop type
+     * @return the loop that was created and added
+     */
+    public Loop addLoop(String line, int loopCountLimit, String loopType) {
+        Loop loop = new Loop(line, 0, loopCountLimit, loopType);
+        super.push(loop);
+        return loop;
     }
 
     /**
