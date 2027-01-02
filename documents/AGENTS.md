@@ -2,9 +2,37 @@
 
 ## 1. Purpose and General Rules
 
-All code generated must be human maintainable.
+### Technology Stack
+The approved technology stack is:
+- **Frontend:** Angular with TypeScript.
+- **Backend:** Java.
+- **Database:** PostgreSQL.
+- **Build tool:** Gradle with Kotlin DSL.
 
-Write readable, maintainable, reliable code. Prefer the simplest solution that meets the requirements (KISS). Avoid over-engineering, clever tricks, duplication, dead code, and speculative generality. Follow SOLID where appropriate and keep methods focused.
+Rules:
+- Use Gradle with Kotlin DSL for Java builds.
+- Do not replace an approved technology with an alternative without approval.
+- Inspect the existing project configuration before adding dependencies or changing build configuration.
+
+### Write Good code
+- All code generated must be human maintainable.
+- Write readable, maintainable, reliable code. 
+- Prefer the simplest solution that meets the requirements (KISS). 
+- Avoid over-engineering:
+1. clever tricks
+2. duplication
+3. dead code
+4. speculative generality. 
+- Follow SOLID where appropriate 
+- Keep functions or methods short and focused.
+
+### User Consent for Code Changes
+- You may only write code when you have consent to write code
+- Do not create, edit, or delete source code, tests, or build configuration unless the user has explicitly consented to that specific code change.
+- A request to explain, brainstorm, inspect, or review code does not grant consent to modify it.
+- When consent is not explicit, discuss the proposed change and wait for the user's approval before editing code.
+- If I state you may write code you have only got consent to write the code specified
+- You may ask for consent to write code
 
 ### Project Specification and Decision Rules
 
@@ -18,21 +46,6 @@ Write readable, maintainable, reliable code. Prefer the simplest solution that m
 - Before making changes, inspect the relevant existing code, configuration and tests to understand the current implementation.
 - Follow the project's established architecture and conventions.
 - Do not introduce new frameworks, libraries, services or infrastructure without approval.
-
-### Technology Stack
-
-The approved technology stack is:
-
-- **Frontend:** Angular with TypeScript.
-- **Backend:** Java.
-- **Database:** PostgreSQL.
-- **Build tool:** Gradle with Kotlin DSL.
-
-Rules:
-
-- Use Gradle with Kotlin DSL for Java builds.
-- Do not replace an approved technology with an alternative without approval.
-- Inspect the existing project configuration before adding dependencies or changing build configuration.
 
 ### Security Requirements
 
