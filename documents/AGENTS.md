@@ -19,6 +19,10 @@ Write readable, maintainable, reliable code. Prefer the simplest solution that m
 - Follow the project's established architecture and conventions.
 - Do not introduce new frameworks, libraries, services or infrastructure without approval.
 
+### Brainstorming Rules
+- Before we write code we will brainstorm the requirements
+- after an agreed and completed code Brainstorm session create a TODO TASK and its Subtasks
+
 ### Technology Stack
 
 The approved technology stack is:
@@ -120,7 +124,7 @@ If a task cannot be completed safely or correctly because of missing requirement
 - The TODO Tasks and their subtasks will be written in file SPECS.md under cjhapter: ## Tasks TODO
 - each TODO Task will have a description
 - each TODO Task will have subtasks
-- after an agreed andcompletes TODO Task Brainstorm create the TODO TASK and its Subtasks
+- after an agreed and completed TODO Task Brainstorm create the TODO TASK and its Subtasks
 ### TODO Sub Tasks
 - each TODO sub Task will have a description
 - each TODO sub Task will have a Status
