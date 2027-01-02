@@ -58,4 +58,15 @@ public class LoopStack extends Stack<Loop> {
         }
         return null;
     }
+
+    /**
+     * Returns the body line for the loop with the given identifier.
+     *
+     * @param loopId identifier of the loop to run
+     * @return the loop body line, or {@code "No Loop Found"} if no loop matches
+     */
+    public String runLoop(String loopId) {
+        Loop loop = searchBySubtaskId(loopId);
+        return loop == null ? "No Loop Found" : loop.getLine();
+    }
 }

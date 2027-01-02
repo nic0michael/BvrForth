@@ -145,10 +145,10 @@ All core runtime state is held in singletons. Each is accessed via a public stat
     **DetailedDescription:** Implement `searchBySubtaskId(String id)` in `LoopStack`. Iterate through the stack without removing entries, compare each `Loop`'s `loopId` with `id`, and return the matching `Loop` without changing stack contents or pop order.
     **Status:** COMPLETED
 
-### 2.0 Add LoopStackProcessor for nested loop creation and execution
-- **Description:** Add a `LoopStackProcessor` that creates and manages nested loops and executes them.
-- **DetailedDescription:** The processor exposes `void createLoops(String line)`, `runLoops()` returning `String`, `removeLoop(String loopId)` to remove a loop and its descendants, and `listLoopTree(String loopId)` returning `List<Loop>` for the selected loop and its inner loops in depth-first order; return an empty list when the ID is not found. Rename `LoopStack.pushLoop(Loop loop)` to `addLoop(Loop loop)`; it pushes and returns the supplied loop without popping. Add the `LoopStack.addLoop(String line, int loopCountLimit, String loopType)` overload; if the limit is below `1`, it uses `5`, then creates `new Loop(line, 0, loopCountLimit, loopType)`, pushes it, and returns it. Preserve the existing count-based behavior: each `DO` gets one iteration count from the Forth stack.
-- **Status:** INPROGRESS
+### 2.0 Add loop stack and processing methods
+- **Description:** Add loop creation, lookup, and processing methods to `LoopStack` and `LoopProcessor`.
+- **DetailedDescription:** `LoopStack.addLoop(String line, int loopCountLimit, String loopType)` creates and pushes a loop, replacing limits below `1` with `5`. `LoopStack.runLoop(String loopId)` returns the matching loop's line or `"No Loop Found"`. `LoopProcessor.processLine(String line, int loopCountLimit, String loopType)` adds a loop to a new stack and returns the result of running it.
+- **Status:** COMPLETED
 
 - **Subtasks:**
   - **2.1 Description:** Create and manage nested loop state in `LoopStackProcessor`.
@@ -180,9 +180,13 @@ All core runtime state is held in singletons. Each is accessed via a public stat
     **Status:** COMPLETED
 
 
-  - **2.3 Description:** Add `processLine` to create and run a loop.
-    **DetailedDescription:** Implement `public String processLine(String line, int loopCountLimit, String loopType)` in `LoopStack`. Call `addLoop(String line, int loopCountLimit, String loopType)`, get the `loopId` from the returned `Loop`, call `runLoop(String loopId)`, and return the `String` returned by `runLoop`.
-    **Status:** PENDING
+  - **2.3 Description:** Add `LoopProcessor` in package `za.co.bvr.forth.loopstack` with a `processLine` method.
+    **DetailedDescription:** Implement `public String processLine(String line, int loopCountLimit, String loopType)` in `LoopProcessor`. Create a new `LoopStack`, call `loopstack.addLoop(line, loopCountLimit, loopType)`, get the `loopId` from the returned `Loop`, call `loopstack.runLoop(loopId)`, and return the `String` returned by `runLoop`.
+    **Status:** COMPLETED
+
+  - **2.4 Description:** Add `runLoop` to `LoopStack`.
+    **DetailedDescription:** Implement `public String runLoop(String loopId)`. Call `searchBySubtaskId(loopId)`, return the matching loop's line, or return `"No Loop Found"` when no loop matches.
+    **Status:** COMPLETED
 
 ### 3.0 Extend Loop line and iteration-limit state
 - **Description:** Update `Loop` to store its body in `line` and provide methods for managing loop count, limit, and type.

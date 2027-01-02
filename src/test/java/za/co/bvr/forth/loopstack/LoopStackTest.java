@@ -65,4 +65,23 @@ class LoopStackTest {
         assertSame(matchingLoop, loopStack.popLoop());
         assertSame(firstLoop, loopStack.popLoop());
     }
+
+    @Test
+    void should_return_loop_line_when_run_loop_id_matches() {
+        LoopStack loopStack = new LoopStack();
+        Loop loop = loopStack.addLoop("DUP +", 3, "COUNTED");
+
+        String result = loopStack.runLoop(loop.getLoopId());
+
+        assertEquals("DUP +", result);
+    }
+
+    @Test
+    void should_return_not_found_message_when_run_loop_id_is_missing() {
+        LoopStack loopStack = new LoopStack();
+
+        String result = loopStack.runLoop("missing-id");
+
+        assertEquals("No Loop Found", result);
+    }
 }
