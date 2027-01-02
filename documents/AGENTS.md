@@ -121,14 +121,15 @@ At completion, summarise:
 If a task cannot be completed safely or correctly because of missing requirements, dependencies, permissions, or environment problems, stop and report the blocker rather than guessing.
 
 ## TODO Tasks
-- The TODO Tasks and their subtasks will be written in file SPECS.md under cjhapter: ## Tasks TODO
+- The TODO Tasks and their subtasks will be written in file SPECS.md at the bottom of the chapter: ## Tasks TODO
 - each TODO Task will have a description
 - each TODO Task will have subtasks
+- each TODO Task will have a Status
 - after an agreed and completed TODO Task Brainstorm create the TODO TASK and its Subtasks
 ### TODO Sub Tasks
 - each TODO sub Task will have a description
 - each TODO sub Task will have a Status
-#### TODO Sub Tasks Status
+### TODO Task and Sub Tasks Status
 - PENDING for a new Subtask
 - INPROGRESS for a subtask code being developed
-- COMPLETE for a completed subtask
+- COMPLETED for a completed subtask
